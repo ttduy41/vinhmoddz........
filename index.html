@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINHMOD V700 | FULL TIME & SECURE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --main: #ff2d8d; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --border: rgba(255, 255, 255, 0.1); --admin: #00ff88; --total: #00e1ff; --sold: #ffbc00; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lexend', sans-serif; transition: 0.3s; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* INTRO */
+        #introScreen { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.98); z-index: 20000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(15px); }
+        .intro-box { background: var(--card); padding: 40px; border-radius: 30px; border: 2px solid var(--main); text-align: center; max-width: 450px; width: 90%; box-shadow: 0 0 40px rgba(255, 45, 141, 0.3); }
+        .social-links { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .btn-social { padding: 14px; border-radius: 15px; font-weight: 900; text-decoration: none; font-size: 13px; color: white; border: 1px solid rgba(255,255,255,0.1); display: block; }
+
+        /* UI */
+        header { height: 75px; background: var(--card); display: flex; align-items: center; justify-content: space-between; padding: 0 25px; border-bottom: 3px solid var(--main); position: sticky; top: 0; z-index: 1000; }
+        .wallet { background: rgba(255,45,141,0.1); padding: 8px 15px; border-radius: 12px; color: var(--main); font-weight: bold; border: 1px solid var(--main); }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        
+        .p-card { background: var(--card); border-radius: 25px; padding: 25px; border: 1px solid var(--border); border-top: 5px solid var(--main); }
+        .p-name { font-size: 20px; font-weight: 900; color: var(--main); margin-bottom: 15px; text-transform: uppercase; }
+        .stock-table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; text-align: center; }
+        .stock-box { background: rgba(0,0,0,0.3); padding: 10px 5px; border-radius: 12px; border: 1px solid var(--border); }
+        .stock-label { font-size: 9px; opacity: 0.6; margin-bottom: 4px; font-weight: bold; text-transform: uppercase; }
+        .stock-value { font-size: 16px; font-weight: 900; }
+
+        #menu { position: fixed; top: 0; left: -420px; width: 380px; height: 100%; background: var(--card); z-index: 2000; padding: 25px; overflow-y: auto; border-right: 3px solid var(--main); box-shadow: 10px 0 50px rgba(0,0,0,0.5); }
+        .section { background: rgba(0,0,0,0.2); border-radius: 20px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border); }
+        .section-title { font-size: 11px; font-weight: 900; color: var(--main); margin-bottom: 10px; text-transform: uppercase; }
+        
+        input, select, button { width: 100%; padding: 14px; margin: 8px 0; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none; }
+        .btn-main { background: var(--main); border: none; font-weight: 900; cursor: pointer; color: white; text-transform: uppercase; letter-spacing: 1px; }
+
+        #authScreen { position: fixed; inset: 0; background: var(--bg); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-box { background: var(--card); padding: 40px; border-radius: 30px; width: 100%; max-width: 400px; border: 1px solid var(--border); text-align: center; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 5000; align-items: center; justify-content: center; }
+        #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1500; }
+    </style>
+</head>
+<body>
+
+    <div id="introScreen">
+        <div class="intro-box">
+            <h1 style="color:var(--main); font-size: 32px; font-weight: 900;">VINHMOD SHOP</h1>
+            <p style="font-size: 14px; margin: 20px 0; opacity: 0.8; line-height: 1.6;">Chào mừng sếp! Hệ thống hỗ trợ gói <b>1-7-30 Ngày & Vĩnh Viễn</b>.</p>
+            <div class="social-links">
+                <a href="https://zalo.me/your_link" target="_blank" class="btn-social" style="background: #0068ff;">ZALO ADMIN</a>
+                <a href="https://t.me/your_link" target="_blank" class="btn-social" style="background: #229ed9;">TELEGRAM</a>
+            </div>
+            <button class="btn-main" style="margin-top: 30px;" onclick="closeIntro()">VÀO CỬA HÀNG</button>
+        </div>
+    </div>
+
+    <div id="authScreen" style="display:none">
+        <div class="auth-box">
+            <h1 style="color:var(--main); margin-bottom: 25px;">ĐĂNG NHẬP</h1>
+            <input type="text" id="userIn" placeholder="Tài khoản...">
+            <input type="password" id="passIn" placeholder="Mật khẩu...">
+            <button class="btn-main" onclick="handleAuth()">TRUY CẬP</button>
+            <p onclick="switchAuth()" id="switchText" style="margin-top:20px; font-size:12px; cursor:pointer; opacity: 0.6;">Chưa có nick? <b style="color:var(--main)">Đăng ký</b></p>
+        </div>
+    </div>
+
+    <div id="app" style="display:none">
+        <header>
+            <div onclick="toggleMenu(true)" style="font-size:25px; cursor:pointer; color:var(--main)">☰</div>
+            <div style="font-weight:900;">VINHMODLAG</div>
+            <div class="wallet">💰 <span id="balanceDisp">0</span>đ</div>
+        </header>
+
+        <div id="menu">
+            <h3 style="color:var(--main)">Sếp: <span id="userDisp"></span></h3>
+            <hr style="opacity:0.1; margin: 15px 0;">
+
+            <div id="adminPanel" style="display:none">
+                <div class="section" style="border-color: #00ff88">
+                    <div class="section-title" style="color: #00ff88">🛠 QUẢN TRỊ ADMIN</div>
+                    <select id="admProdId" onchange="updateAdmPlans()"></select>
+                    <select id="admPlan"></select>
+                    <input id="admKey" placeholder="Dán nội dung nạp...">
+                    <button class="btn-main" style="background:#0068ff" onclick="addStock()">XÁC NHẬN NẠP</button>
+                    <input id="admUser" placeholder="Tên khách..." style="margin-top:10px">
+                    <input type="number" id="admAmount" placeholder="Số tiền cộng...">
+                    <button class="btn-main" style="background:#00ff88; color:#000" onclick="addMoney()">CỘNG TIỀN</button>
+                </div>
+            </div>
+
+            <div class="section"><div class="section-title">💳 NẠP TIỀN</div><input id="cPin" placeholder="Mã PIN..."><input id="cSeri" placeholder="Số Seri..."><button class="btn-main" onclick="alert('Đã gửi Admin duyệt!')">GỬI THẺ</button></div>
+            <div class="section"><div class="section-title">📋 LỊCH SỬ</div><div id="historyList" style="font-size:11px;"></div></div>
+            <button onclick="logout()" style="background:none; border:1px solid #ff4757; color:#ff4757; padding:10px; width:100%; border-radius:12px; cursor:pointer;">ĐĂNG XUẤT</button>
+        </div>
+        <div class="container"><div class="grid" id="shopGrid"></div></div>
+    </div>
+
+    <div id="keyModal" class="modal">
+        <div class="auth-box" style="border: 2px solid var(--main)">
+            <h2 style="color:var(--main)">MUA THÀNH CÔNG</h2>
+            <div id="keyResult" style="background:black; color:var(--main); padding:20px; margin:20px 0; border-radius:10px; word-break:break-all; font-family:monospace;"></div>
+            <button class="btn-main" onclick="copyKey()">SAO CHÉP</button>
+            <button onclick="document.getElementById('keyModal').style.display='none'" style="margin-top:15px; cursor:pointer; color:gray; border:none; background:none;">ĐÓNG</button>
+        </div>
+    </div>
+    <div id="overlay" onclick="toggleMenu(false)"></div>
+
+    <script>
+        const DB = 'VINHMOD_V700_DB'; const SS = 'VINHMOD_V700_SS';
+        let isLogin = true;
+
+        // DỮ LIỆU ĐÃ THÊM GÓI VĨNH VIỄN
+        let data = JSON.parse(localStorage.getItem(DB)) || {
+            users: { "vinhmoddz": { p: "123", b: 1000000, admin: true, buys: [] } },
+            prods: [
+                { id: 0, name: "Hopper Plus", plans: {"1 Ngày": 15000, "7 Ngày": 70000, "30 Ngày": 200000, "Vĩnh Viễn": 700000}, stock: {"1 Ngày": [], "7 Ngày": [], "30 Ngày": [], "Vĩnh Viễn": []}, sold: 0, total: 0 },
+                { id: 1, name: "Itachi Ping V3", plans: {"1 Ngày": 10000, "7 Ngày": 50000, "30 Ngày": 150000, "Vĩnh Viễn": 500000}, stock: {"1 Ngày": [], "7 Ngày": [], "30 Ngày": [], "Vĩnh Viễn": []}, sold: 0, total: 0 },
+                { id: 2, name: "Acc Clone Lv 5", plans: {"Mặc định": 5000}, stock: {"Mặc định": []}, sold: 0, total: 0 }
+            ]
+        };
+        let user = localStorage.getItem(SS);
+
+        function closeIntro() { document.getElementById('introScreen').style.display = 'none'; if(!user) document.getElementById('authScreen').style.display = 'flex'; else renderAll(); }
+        function save() { localStorage.setItem(DB, JSON.stringify(data)); if(user) renderAll(); }
+
+        function handleAuth() {
+            let u = document.getElementById('userIn').value.trim(), p = document.getElementById('passIn').value.trim();
+            if(isLogin) {
+                if(data.users[u] && data.users[u].p === p) { user = u; localStorage.setItem(SS, u); renderAll(); }
+                else alert("Sai thông tin!");
+            } else {
+                if(data.users[u]) return alert("Tên này đã có!");
+                data.users[u] = { p: p, b: 0, admin: (u === "vinhmoddz"), buys: [] };
+                save(); alert("Đăng ký xong!"); isLogin = true;
+            }
+        }
+
+        function renderAll() {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('userDisp').innerText = user;
+            document.getElementById('balanceDisp').innerText = data.users[user].b.toLocaleString();
+
+            if(data.users[user].admin) {
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('admProdId').innerHTML = data.prods.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                updateAdmPlans();
+            }
+
+            let html = "";
+            data.prods.forEach(p => {
+                let rem = Object.values(p.stock).reduce((a,b)=>a+b.length, 0);
+                html += `<div class="p-card"><div class="p-name">${p.name}</div>
+                <div class="stock-table">
+                    <div class="stock-box"><div class="stock-label">Tổng</div><div class="stock-value" style="color:var(--total)">${p.total}</div></div>
+                    <div class="stock-box"><div class="stock-label">Đã bán</div><div class="stock-value" style="color:var(--sold)">${p.sold}</div></div>
+                    <div class="stock-box"><div class="stock-label">Còn lại</div><div class="stock-value" style="color:var(--admin)">${rem}</div></div>
+                </div>
+                <select id="sel-${p.id}">${Object.keys(p.plans).map(k=>`<option value="${k}">${k} - ${p.plans[k].toLocaleString()}đ</option>`).join('')}</select>
+                <button class="btn-main" onclick="buy(${p.id})">MUA NGAY</button></div>`;
+            });
+            document.getElementById('shopGrid').innerHTML = html;
+            document.getElementById('historyList').innerHTML = data.users[user].buys.map((b,i) => `<div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;"><div><b>${b.n}</b><br><small>${b.p}</small></div><button onclick="viewKey(${i})" style="width:40px; font-size:9px; background:var(--main); border:none; border-radius:5px; color:white; cursor:pointer;">XEM</button></div>`).join('');
+        }
+
+        function updateAdmPlans() {
+            let id = document.getElementById('admProdId').value;
+            let p = data.prods[id];
+            document.getElementById('admPlan').innerHTML = Object.keys(p.plans).map(k => `<option value="${k}">${k}</option>`).join('');
+        }
+
+        function buy(id) {
+            let p = data.prods[id], plan = document.getElementById(`sel-${id}`).value;
+            if(data.users[user].b < p.plans[plan]) return alert("Hết tiền nạp thêm đi sếp!");
+            if(!p.stock[plan] || p.stock[plan].length == 0) return alert("Hết gói này rồi sếp!");
+            let key = p.stock[plan].shift();
+            data.users[user].b -= p.plans[plan]; p.sold++;
+            data.users[user].buys.unshift({n: p.name, p: plan, k: key});
+            save(); document.getElementById('keyResult').innerText = key; document.getElementById('keyModal').style.display = 'flex';
+        }
+
+        function addStock() {
+            let id = document.getElementById('admProdId').value, pl = document.getElementById('admPlan').value, k = document.getElementById('admKey').value;
+            if(!k) return;
+            data.prods[id].stock[pl].push(k); data.prods[id].total++;
+            save(); document.getElementById('admKey').value=""; alert("Nạp xong!");
+        }
+
+        function addMoney() {
+            let u = document.getElementById('admUser').value, a = parseInt(document.getElementById('admAmount').value);
+            if(data.users[u]) { data.users[u].b += a; save(); alert("Cộng tiền thành công!"); }
+        }
+
+        function toggleMenu(s) { document.getElementById('menu').style.left = s ? '0' : '-420px'; document.getElementById('overlay').style.display = s ? 'block' : 'none'; }
+        function logout() { localStorage.removeItem(SS); location.reload(); }
+        function viewKey(i) { document.getElementById('keyResult').innerText = data.users[user].buys[i].k; document.getElementById('keyModal').style.display = 'flex'; }
+        function copyKey() { navigator.clipboard.writeText(document.getElementById('keyResult').innerText); alert("Đã copy!"); }
+        function switchAuth() { isLogin = !isLogin; }
+
+        // AUTO-SAVE KHI THOÁT HOẶC REFRESH
+        window.onbeforeunload = save;
+    </script>
+</body>
+  </html>
+  
